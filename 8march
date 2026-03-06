@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Приглашение на 8 Марта</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ffb6c1,#ffe4ec);
+overflow-x:hidden;
+}
+
+header{
+background:#ff4da6;
+color:white;
+padding:25px;
+}
+
+nav{
+background:#ff80bf;
+padding:12px;
+}
+
+nav a{
+color:white;
+margin:15px;
+font-size:18px;
+text-decoration:none;
+font-weight:bold;
+}
+
+section{
+padding:40px;
+}
+
+h2{
+color:#cc0066;
+}
+
+button{
+background:#ff4da6;
+color:white;
+border:none;
+padding:12px 25px;
+font-size:16px;
+border-radius:20px;
+cursor:pointer;
+}
+
+button:hover{
+background:#cc0066;
+}
+
+textarea{
+width:60%;
+height:120px;
+padding:10px;
+border-radius:10px;
+}
+
+img{
+width:250px;
+border-radius:20px;
+margin:10px;
+}
+
+footer{
+background:#ff4da6;
+color:white;
+padding:10px;
+}
+
+.flower{
+position:fixed;
+top:-10px;
+color:pink;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🌸 Приглашение на 8 Марта 🌸</h1>
+<p>Создай красивое приглашение</p>
+</header>
+
+<nav>
+<a href="#home">Главная</a>
+<a href="#invite">Приглашение</a>
+<a href="#photo">Фото</a>
+<a href="#design">Оформление</a>
+</nav>
+
+<section id="home">
+<h2>С Международным Женским Днём!</h2>
+
+<img src="https://cdn.pixabay.com/photo/2016/03/05/19/02/happy-womens-day-1238340_1280.jpg">
+
+<p>Создай уникальное приглашение 💐</p>
+</section>
+
+<section id="invite">
+
+<h2>Напиши приглашение</h2>
+
+<textarea id="text" placeholder="Напишите текст приглашения..."></textarea>
+
+<br><br>
+
+<button onclick="showInvite()">Создать приглашение</button>
+
+<p id="result"></p>
+
+</section>
+
+<section id="photo">
+
+<h2>Добавь своё фото</h2>
+
+<input type="file" id="upload">
+
+<br><br>
+
+<img id="preview">
+
+</section>
+
+<section id="design">
+
+<h2>Измени оформление</h2>
+
+<button onclick="changeColor('#ffb6c1')">Розовый</button>
+<button onclick="changeColor('#d9b3ff')">Фиолетовый</button>
+<button onclick="changeColor('#b3ecff')">Голубой</button>
+
+</section>
+
+<footer>
+<p>Сайт приглашение на 8 марта 🌷</p>
+</footer>
+
+<script>
+
+function showInvite(){
+let text=document.getElementById("text").value;
+document.getElementById("result").innerHTML="💌 "+text;
+}
+
+document.getElementById("upload").onchange=function(event){
+let reader=new FileReader();
+reader.onload=function(){
+document.getElementById("preview").src=reader.result;
+}
+reader.readAsDataURL(event.target.files[0]);
+}
+
+function changeColor(color){
+document.body.style.background=color;
+}
+
+function createFlowers(){
+
+for(let i=0;i<20;i++){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=5+Math.random()*5+"s";
+
+document.body.appendChild(flower);
+
+}
+
+}
+
+createFlowers();
+
+</script>
+
+</body>
+</html>
